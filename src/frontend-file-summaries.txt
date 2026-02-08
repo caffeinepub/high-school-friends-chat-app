@@ -1,0 +1,18 @@
+{
+  "frontend/src/index.css": "Global styles with mint/peach/coral OKLCH color theme for light and dark modes, includes doodle pattern background and Inter font family.",
+  "frontend/src/App.tsx": "Main application component that handles authentication flow, profile setup modal display, and renders either LoginScreen or ChatShell based on auth state.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profiles, friends, friend requests, conversations, messages, and blocking functionality with proper cache invalidation and polling.",
+  "frontend/src/components/auth/LoginScreen.tsx": "Login screen component displaying the chat mascot, app branding, and Internet Identity sign-in button.",
+  "frontend/src/components/profile/ProfileSetupModal.tsx": "Modal dialog for first-time profile setup that collects user's first name, last name, and display name.",
+  "frontend/src/components/profile/ProfileHeader.tsx": "Header component showing user avatar, display name, principal ID with copy functionality, edit profile dialog, and logout button.",
+  "frontend/src/features/chat/ChatShell.tsx": "Main chat layout with tabbed sidebar for friends/requests/add friend, conversation area, and safety note footer.",
+  "frontend/src/features/chat/FriendsList.tsx": "Scrollable list of accepted friends with avatars, display names, and selection functionality for starting conversations.",
+  "frontend/src/features/chat/FriendRequestsPanel.tsx": "Panel displaying pending incoming friend requests with accept/decline actions and empty state.",
+  "frontend/src/features/chat/AddFriendCard.tsx": "Form for sending friend requests by entering a principal ID with validation and helpful instructions.",
+  "frontend/src/features/chat/ConversationThread.tsx": "Message thread display with auto-scroll, sender distinction, timestamps, blocked state handling, and empty states.",
+  "frontend/src/features/chat/MessageComposer.tsx": "Message input textarea with send button, keyboard shortcuts, and blocked user state handling.",
+  "frontend/src/features/chat/BlockUserButton.tsx": "Dropdown menu with block/unblock actions and confirmation dialog for blocking users.",
+  "frontend/src/components/safety/SafetyNote.tsx": "Static safety guidance alert with tips for staying safe online, appropriate for high school students.",
+  "frontend/tailwind.config.js": "Tailwind configuration with Inter font family and extended theme tokens matching the mint/peach color system.",
+  "frontend/src/lib/utils.ts": "Utility function for merging Tailwind CSS classes using clsx and tailwind-merge."
+}

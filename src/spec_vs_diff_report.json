@@ -1,0 +1,73 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-07T18:10:47.036Z",
+  "summary": "Implements Internet Identity login, profile setup/edit, core chat UI (friends, requests, 1:1 thread + composer), safety note, blocking UI, and a mint/peach themed layout with generated image assets referenced. Backend actor adds models and functions for profiles/friends/requests/conversations/blocking, but several requested UX and polling behaviors can’t be fully confirmed from the truncated diff summary.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "UI can manage incoming/outgoing friend requests including cancel for outgoing requests.",
+      "reason": "The UI shows incoming pending requests with accept/decline (FriendRequestsPanel) and sending requests (AddFriendCard), but there is no visible UI for listing outgoing requests or cancelling them.",
+      "evidence": [
+        "frontend/src/features/chat/FriendRequestsPanel.tsx",
+        "frontend/src/features/chat/AddFriendCard.tsx",
+        "frontend/src/features/chat/ChatShell.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Active conversation messages refresh automatically on an interval (polling) while the conversation is open.",
+      "reason": "Friend request polling is clearly implemented via react-query refetchInterval, but the conversation polling behavior is not visible because useGetConversation is truncated and ConversationThread itself does not set up any interval.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts (truncated)",
+        "frontend/src/features/chat/ConversationThread.tsx (truncated)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Admin-token/secret-based access control initialization via URL parameter (caffeineAdminToken) and _initializeAccessControlWithSecret call.",
+      "reason": "The BuildRequest did not ask for an admin secret/token mechanism or URL-parameter based privilege initialization; it only constrained backend shape and authentication provider.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/utils/urlParams.ts (truncated)"
+      ]
+    },
+    {
+      "description": "Backend access-control system and role permission checks (AccessControl/MixinAuthorization) gating normal user actions.",
+      "reason": "Role/permission framework was not requested as part of the requirements; only Internet Identity-based user identification was required.",
+      "evidence": [
+        "backend/main.mo (truncated)"
+      ]
+    }
+  ],
+  "confidence": 0.62,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/LoginScreen.tsx",
+    "frontend/src/components/profile/ProfileHeader.tsx",
+    "frontend/src/components/profile/ProfileSetupModal.tsx",
+    "frontend/src/components/safety/SafetyNote.tsx",
+    "frontend/src/features/chat/AddFriendCard.tsx",
+    "frontend/src/features/chat/BlockUserButton.tsx",
+    "frontend/src/features/chat/ChatShell.tsx",
+    "frontend/src/features/chat/ConversationThread.tsx",
+    "frontend/src/features/chat/FriendRequestsPanel.tsx",
+    "frontend/src/features/chat/FriendsList.tsx",
+    "frontend/src/features/chat/MessageComposer.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/utils.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

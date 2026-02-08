@@ -1,0 +1,138 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-implement-internet-identity-sign-in-and-a-basic-user-profile-flow-so-each-user-can-be-uniquely-identified-and-shown-with-a-display-name",
+      "featureTitle": "Implement Internet Identity sign-in and a basic user profile flow so each user can be uniquely identified and shown with a display name.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/profile/ProfileHeader.tsx",
+        "frontend/src/components/profile/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-main-chat-ui-friends-list-pending-friend-requests-conversation-list-or-direct-entry-via-a-friend-message-thread-view-and-compose-send-message-input",
+      "featureTitle": "Build the main chat UI: friends list, pending friend requests, conversation list (or direct entry via a friend), message thread view, and compose/send message input.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/features/chat/AddFriendCard.tsx",
+        "frontend/src/features/chat/ChatShell.tsx",
+        "frontend/src/features/chat/ConversationThread.tsx",
+        "frontend/src/features/chat/FriendRequestsPanel.tsx",
+        "frontend/src/features/chat/FriendsList.tsx",
+        "frontend/src/features/chat/MessageComposer.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-provide-near-real-time-updates-without-websockets-by-adding-periodic-refresh-for-friend-requests-and-active-conversation-messages-with-sensible-loading-and-error-states",
+      "featureTitle": "Provide near-real-time updates without WebSockets by adding periodic refresh for friend requests and active conversation messages, with sensible loading and error states.",
+      "files": [
+        "frontend/src/features/chat/ConversationThread.tsx",
+        "frontend/src/features/chat/FriendRequestsPanel.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-basic-safety-and-privacy-ux-appropriate-for-high-school-students-clear-reporting-guidance-copy-non-functional-and-simple-controls-to-block-a-user-prevents-receiving-sending-messages-to-that-user",
+      "featureTitle": "Add basic safety and privacy UX appropriate for high school students: clear reporting guidance copy (non-functional) and simple controls to block a user (prevents receiving/sending messages to that user).",
+      "files": [
+        "frontend/src/components/safety/SafetyNote.tsx",
+        "frontend/src/features/chat/BlockUserButton.tsx",
+        "frontend/src/features/chat/ChatShell.tsx",
+        "frontend/src/features/chat/ConversationThread.tsx",
+        "frontend/src/features/chat/MessageComposer.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-and-apply-a-coherent-youth-friendly-visual-theme-not-blue-purple-across-all-pages-typography-spacing-component-styling-and-layout-patterns",
+      "featureTitle": "Create and apply a coherent, youth-friendly visual theme (not blue/purple) across all pages: typography, spacing, component styling, and layout patterns.",
+      "files": [
+        "frontend/src/components/profile/ProfileHeader.tsx",
+        "frontend/src/features/chat/ChatShell.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-image-assets-and-incorporate-them-into-the-ui-e-g-in-header-login-screen-empty-states-by-placing-files-under-frontend-public-assets-generated",
+      "featureTitle": "Add generated static image assets and incorporate them into the UI (e.g., in header/login screen/empty states) by placing files under frontend/public/assets/generated.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/auth/LoginScreen.tsx",
+        "frontend/src/features/chat/FriendsList.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

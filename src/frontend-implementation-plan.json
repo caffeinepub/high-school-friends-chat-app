@@ -1,0 +1,264 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "High School Friends Chat App (Frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add Internet Identity sign-in gating plus profile setup/editing so users have a stable identity and display name.",
+      "acceptanceCriteria": [
+        "Unauthenticated visitors see a sign-in prompt using Internet Identity.",
+        "After sign-in, the app shows the user’s display name (editable) and a stable user identifier.",
+        "User-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the top-level app shell with an authentication gate: show a sign-in screen when unauthenticated, and the main chat UI when authenticated. Use the selected \"authorization\" component’s frontend authentication guidance to drive the login/logout flow and profile setup logic. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a Login/Logout button using the Internet Identity flow (via the existing useInternetIdentity hook) and clear cached app data on logout (react-query client clear), per the selected \"authorization\" component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/profile/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a first-login profile setup modal that collects/validates the user’s name (including display name) and saves it to the backend using the available backend functions. Implement the modal so it does not flash during actor initialization, following the selected \"authorization\" component guidance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/profile/ProfileHeader.tsx",
+          "operation": "create",
+          "description": "Create a compact profile header (shown after sign-in) that displays the user’s display name and a stable identifier (principal string), and provides an edit action to update the display name. Use shadcn-ui components (e.g., Button/Input/Dialog) by composing them from outside immutable directories. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useCurrentUserProfile.ts",
+          "operation": "create",
+          "description": "Add a React Query hook that loads the signed-in user’s profile from the backend once an actor is available, and exposes loading/error states suitable for gating profile setup (avoid modal flash). Use the selected \"authorization\" component’s recommended pattern for actor-dependent queries. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUpdateMyProfile.ts",
+          "operation": "create",
+          "description": "Add a React Query mutation hook to save/update the caller’s profile (display name and other required fields) and invalidate relevant cached queries on success. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/format.ts",
+          "operation": "create",
+          "description": "Add small formatting helpers for displaying a stable user identifier (principal) in a readable way (e.g., truncated display with a copy-friendly full string)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build the main chat UI for friends, friend requests, 1:1 conversations, message threads, and composing/sending messages with empty states.",
+      "acceptanceCriteria": [
+        "User can view and manage incoming/outgoing friend requests (accept/decline/cancel) from the UI.",
+        "User can start a chat with an existing friend and see the message thread.",
+        "User can send a message and see it appear in the thread after sending.",
+        "Empty states are handled (no friends, no requests, no messages)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/features/chat/ChatShell.tsx",
+          "operation": "create",
+          "description": "Create the main authenticated layout: a left rail for Friends/Requests, and a main panel for the active conversation. Compose shadcn-ui components (e.g., Tabs/Card/ScrollArea/Badge) from outside immutable directories. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/FriendsList.tsx",
+          "operation": "create",
+          "description": "Implement the friends list UI that displays accepted friends and allows selecting a friend to open a 1:1 conversation. Show an empty state when there are no friends. Use shadcn-ui list-like building blocks (Card/Button/Avatar if available) without modifying immutable UI directories. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/FriendRequestsPanel.tsx",
+          "operation": "create",
+          "description": "Implement pending friend request management UI: show incoming and outgoing requests (as returned), and provide actions to accept/decline incoming and cancel outgoing. Show empty states when none exist. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/AddFriendCard.tsx",
+          "operation": "create",
+          "description": "Add a simple UI for sending a friend request by entering/pasting a user identifier (principal text) and sending. Include friendly validation/errors and an empty-state helper for first-time users. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/ConversationThread.tsx",
+          "operation": "create",
+          "description": "Create the message thread view for the selected conversation partner: render message bubbles with sender distinction, timestamps, and an empty state when no messages exist."
+        },
+        {
+          "path": "frontend/src/features/chat/MessageComposer.tsx",
+          "operation": "create",
+          "description": "Implement the compose/send input with disabled states (no partner selected, blocked state, sending). After sending, clear input and ensure the thread updates from the cache/polling refresh."
+        },
+        {
+          "path": "frontend/src/hooks/useFriends.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for loading the caller’s friends list and invalidating it after actions that may change friendships."
+        },
+        {
+          "path": "frontend/src/hooks/useFriendRequests.ts",
+          "operation": "create",
+          "description": "Add React Query hooks for loading pending friend requests and mutations for send/accept/decline/cancel, with query invalidation to keep lists consistent."
+        },
+        {
+          "path": "frontend/src/hooks/useConversation.ts",
+          "operation": "create",
+          "description": "Add a React Query hook for loading messages for the selected conversation partner and a mutation for sending a message, with appropriate cache invalidation or refetching."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire the authenticated area to render ChatShell and pass selection state (selected friend/conversation partner) so the created views are reachable and not orphaned."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Provide near-real-time updates via polling for friend requests and active conversation messages, including loading/error/retry UX.",
+      "acceptanceCriteria": [
+        "Active conversation messages refresh automatically on an interval (polling) while the conversation is open.",
+        "Friend request lists refresh automatically on an interval.",
+        "Loading indicators and error messages are shown when requests fail, with a retry option."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useFriendRequests.ts",
+          "operation": "modify",
+          "description": "Enable periodic refresh (React Query refetchInterval) for friend request lists and expose refetch/retry controls and error states for the UI."
+        },
+        {
+          "path": "frontend/src/hooks/useConversation.ts",
+          "operation": "modify",
+          "description": "Enable periodic refresh (React Query refetchInterval) for the active conversation messages only while a conversation is selected/open, and expose retry/refetch to the UI."
+        },
+        {
+          "path": "frontend/src/components/system/QueryStateBanner.tsx",
+          "operation": "create",
+          "description": "Create a reusable inline status component to show loading spinners, error messages, and a retry button for failed queries/mutations (English copy). Compose shadcn-ui primitives (Alert/Button) if available. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/FriendRequestsPanel.tsx",
+          "operation": "modify",
+          "description": "Integrate polling-aware loading/error UI and a visible retry action using QueryStateBanner."
+        },
+        {
+          "path": "frontend/src/features/chat/ConversationThread.tsx",
+          "operation": "modify",
+          "description": "Integrate polling-aware loading/error UI and a visible retry action using QueryStateBanner when message refresh fails."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add safety guidance copy and UI controls to block/unblock users, reflecting blocked state in chat UX.",
+      "acceptanceCriteria": [
+        "UI includes a clearly visible, English-language safety note explaining how to stay safe (static text only).",
+        "Users can block another user from the UI.",
+        "When a user is blocked, the backend prevents new messages between the blocker and blocked user and the UI reflects the blocked state."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/safety/SafetyNote.tsx",
+          "operation": "create",
+          "description": "Add a clearly visible, non-functional safety and reporting guidance note (static English text) suitable for high school students, to be displayed in the authenticated chat UI and/or key empty states."
+        },
+        {
+          "path": "frontend/src/hooks/useBlocking.ts",
+          "operation": "create",
+          "description": "Add hooks to load the caller’s blocked users and perform block/unblock mutations, with query invalidation so the UI stays in sync."
+        },
+        {
+          "path": "frontend/src/features/chat/BlockUserButton.tsx",
+          "operation": "create",
+          "description": "Create a block/unblock control for the currently selected conversation partner (and/or from friend entries). Compose shadcn-ui components (Button/DropdownMenu/Dialog) without modifying immutable UI directories. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/features/chat/ConversationThread.tsx",
+          "operation": "modify",
+          "description": "Display blocked state messaging (English) when the selected partner is blocked, and visually indicate that the conversation is restricted."
+        },
+        {
+          "path": "frontend/src/features/chat/MessageComposer.tsx",
+          "operation": "modify",
+          "description": "Disable sending and show an explanatory message when the selected partner is blocked (or when relationship status indicates blocked), ensuring the UI reflects the restricted state."
+        },
+        {
+          "path": "frontend/src/features/chat/ChatShell.tsx",
+          "operation": "modify",
+          "description": "Wire SafetyNote into the main UI in a clearly visible location and add the BlockUserButton in the conversation header area so it is easy to find."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a coherent youth-friendly theme (not blue/purple) across the app with consistent typography, spacing, and distinct surfaces.",
+      "acceptanceCriteria": [
+        "The app uses a consistent theme (colors, typography, and component styling) across all screens.",
+        "The theme avoids a primary blue/purple look and remains readable and accessible.",
+        "Key UI surfaces (friends, requests, messages) are visually distinct and easy to navigate."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create the global Tailwind/CSS variables and base styles implementing a youth-friendly mint/peach/orange-forward theme (avoid primary blue/purple), ensuring readable contrast and consistent typography/spacing across the app."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust theme tokens (via CSS variable usage and/or extended palette) to support the mint/peach-based brand and improve surface distinction (friends/requests/messages) while keeping accessibility in mind."
+        },
+        {
+          "path": "frontend/src/features/chat/ChatShell.tsx",
+          "operation": "modify",
+          "description": "Refine layout patterns and surface styling so friends, requests, and messages are visually distinct (panel backgrounds, borders, spacing), consistent with the global theme."
+        },
+        {
+          "path": "frontend/src/components/profile/ProfileHeader.tsx",
+          "operation": "modify",
+          "description": "Align profile header styling with the global theme (typography, spacing, button styles) and ensure it remains readable and consistent."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add required generated static image assets and incorporate them into the UI as static frontend assets.",
+      "acceptanceCriteria": [
+        "All required generated images exist at frontend/public/assets/generated with the exact filenames specified.",
+        "The UI renders the images as static assets (no backend image serving).",
+        "Images display correctly on common viewport sizes without layout breakage."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/chat-mascot.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated static image asset at the exact required path: frontend/public/assets/generated/chat-mascot.dim_512x512.png."
+        },
+        {
+          "path": "frontend/public/assets/generated/doodle-pattern.dim_1024x1024.png",
+          "operation": "create",
+          "description": "Add the generated static image asset at the exact required path: frontend/public/assets/generated/doodle-pattern.dim_1024x1024.png."
+        },
+        {
+          "path": "frontend/src/components/auth/LoginScreen.tsx",
+          "operation": "create",
+          "description": "Create the sign-in screen UI that renders the mascot image from frontend/public/assets/generated/chat-mascot.dim_512x512.png and includes a clear sign-in prompt plus the LoginButton."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire LoginScreen into the unauthenticated state so the mascot is visible before sign-in and does not create a new top-level route."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Incorporate the background pattern image from frontend/public/assets/generated/doodle-pattern.dim_1024x1024.png into the global page background in a way that does not break layouts on common viewport sizes."
+        },
+        {
+          "path": "frontend/src/features/chat/FriendsList.tsx",
+          "operation": "modify",
+          "description": "Use the mascot image (frontend/public/assets/generated/chat-mascot.dim_512x512.png) in at least one empty state (e.g., no friends yet) to make empty states friendly and visually consistent."
+        }
+      ]
+    }
+  ]
+}

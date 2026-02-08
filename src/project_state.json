@@ -1,0 +1,79 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a chat app for high school students to chat with friends.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Friendly doodle-style chat bubble mascot with a warm smile, flat pastel palette (chat-mascot.dim_512x512.png)\n- Subtle seamless notebook-doodle background pattern in light mint/peach tones (doodle-pattern.dim_1024x1024.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-sign-in-and-a-basic-user-profile-flow-so-each-user-can-be-uniquely-identified-and-shown-with-a-display-name",
+      "title": "Implement Internet Identity sign-in and a basic user profile flow so each user can be uniquely identified and shown with a display name.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-main-chat-ui-friends-list-pending-friend-requests-conversation-list-or-direct-entry-via-a-friend-message-thread-view-and-compose-send-message-input",
+      "title": "Build the main chat UI: friends list, pending friend requests, conversation list (or direct entry via a friend), message thread view, and compose/send message input.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-provide-near-real-time-updates-without-websockets-by-adding-periodic-refresh-for-friend-requests-and-active-conversation-messages-with-sensible-loading-and-error-states",
+      "title": "Provide near-real-time updates without WebSockets by adding periodic refresh for friend requests and active conversation messages, with sensible loading and error states.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-basic-safety-and-privacy-ux-appropriate-for-high-school-students-clear-reporting-guidance-copy-non-functional-and-simple-controls-to-block-a-user-prevents-receiving-sending-messages-to-that-user",
+      "title": "Add basic safety and privacy UX appropriate for high school students: clear reporting guidance copy (non-functional) and simple controls to block a user (prevents receiving/sending messages to that user).",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-and-apply-a-coherent-youth-friendly-visual-theme-not-blue-purple-across-all-pages-typography-spacing-component-styling-and-layout-patterns",
+      "title": "Create and apply a coherent, youth-friendly visual theme (not blue/purple) across all pages: typography, spacing, component styling, and layout patterns.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-generated-static-image-assets-and-incorporate-them-into-the-ui-e-g-in-header-login-screen-empty-states-by-placing-files-under-frontend-public-assets-generated",
+      "title": "Add generated static image assets and incorporate them into the UI (e.g., in header/login screen/empty states) by placing files under frontend/public/assets/generated.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create a chat app for high school children to chat with friends.",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Create backend data models and APIs to support: user profiles, friend requests (send/accept/decline), friends list, 1:1 conversations, and message history persistence.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "High School Friends Chat App",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

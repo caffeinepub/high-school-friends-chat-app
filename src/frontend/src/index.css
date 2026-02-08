@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 1rem;
+        /* Mint/Peach/Coral theme for light mode */
+        --background: 0.98 0.01 160;
+        --foreground: 0.25 0.02 160;
+        --card: 1 0 0;
+        --card-foreground: 0.25 0.02 160;
+        --popover: 1 0 0;
+        --popover-foreground: 0.25 0.02 160;
+        --primary: 0.65 0.15 165;
+        --primary-foreground: 1 0 0;
+        --secondary: 0.88 0.08 35;
+        --secondary-foreground: 0.35 0.02 35;
+        --muted: 0.95 0.02 160;
+        --muted-foreground: 0.55 0.02 160;
+        --accent: 0.75 0.18 25;
+        --accent-foreground: 1 0 0;
+        --destructive: 0.55 0.22 15;
+        --destructive-foreground: 1 0 0;
+        --border: 0.90 0.03 160;
+        --input: 0.92 0.03 160;
+        --ring: 0.65 0.15 165;
+        --chart-1: 0.65 0.15 165;
+        --chart-2: 0.75 0.18 25;
+        --chart-3: 0.70 0.16 200;
+        --chart-4: 0.80 0.12 50;
+        --chart-5: 0.60 0.20 280;
+        --sidebar: 0.98 0.01 160;
+        --sidebar-foreground: 0.25 0.02 160;
+        --sidebar-primary: 0.65 0.15 165;
+        --sidebar-primary-foreground: 1 0 0;
+        --sidebar-accent: 0.95 0.02 160;
+        --sidebar-accent-foreground: 0.25 0.02 160;
+        --sidebar-border: 0.90 0.03 160;
+        --sidebar-ring: 0.65 0.15 165;
+    }
+
+    .dark {
+        --background: 0.18 0.02 160;
+        --foreground: 0.95 0.01 160;
+        --card: 0.22 0.02 160;
+        --card-foreground: 0.95 0.01 160;
+        --popover: 0.20 0.02 160;
+        --popover-foreground: 0.95 0.01 160;
+        --primary: 0.70 0.16 165;
+        --primary-foreground: 0.15 0.02 160;
+        --secondary: 0.30 0.03 35;
+        --secondary-foreground: 0.95 0.01 160;
+        --muted: 0.28 0.02 160;
+        --muted-foreground: 0.65 0.02 160;
+        --accent: 0.75 0.18 25;
+        --accent-foreground: 0.15 0.02 160;
+        --destructive: 0.60 0.22 15;
+        --destructive-foreground: 0.95 0.01 160;
+        --border: 0.30 0.02 160;
+        --input: 0.28 0.02 160;
+        --ring: 0.70 0.16 165;
+        --chart-1: 0.70 0.16 165;
+        --chart-2: 0.75 0.18 25;
+        --chart-3: 0.65 0.14 200;
+        --chart-4: 0.80 0.12 50;
+        --chart-5: 0.60 0.20 280;
+        --sidebar: 0.20 0.02 160;
+        --sidebar-foreground: 0.95 0.01 160;
+        --sidebar-primary: 0.70 0.16 165;
+        --sidebar-primary-foreground: 0.15 0.02 160;
+        --sidebar-accent: 0.28 0.02 160;
+        --sidebar-accent-foreground: 0.95 0.01 160;
+        --sidebar-border: 0.30 0.02 160;
+        --sidebar-ring: 0.70 0.16 165;
+    }
+
+    * {
+        @apply border-border;
+    }
+    
+    body {
+        @apply bg-background text-foreground;
+        background-image: url('/assets/generated/doodle-pattern.dim_1024x1024.png');
+        background-repeat: repeat;
+        background-size: 512px 512px;
+        background-attachment: fixed;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    }
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+}
+

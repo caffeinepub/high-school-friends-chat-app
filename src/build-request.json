@@ -1,0 +1,155 @@
+{
+  "kind": "build_request",
+  "title": "High School Friends Chat App",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Implement Internet Identity sign-in and a basic user profile flow so each user can be uniquely identified and shown with a display name.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an app for chatting with friends for high school children"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated visitors see a sign-in prompt using Internet Identity.",
+        "After sign-in, the app shows the user’s display name (editable) and a stable user identifier.",
+        "User-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create backend data models and APIs to support: user profiles, friend requests (send/accept/decline), friends list, 1:1 conversations, and message history persistence.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an app for chatting with friends for high school children"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores user profiles keyed by the authenticated principal.",
+        "Users can send a friend request to another user and the recipient can accept or decline.",
+        "Accepted friendships appear in both users’ friends lists.",
+        "Users can create/access a 1:1 conversation with an accepted friend.",
+        "Messages are persisted and can be fetched by conversation with ordering by timestamp."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build the main chat UI: friends list, pending friend requests, conversation list (or direct entry via a friend), message thread view, and compose/send message input.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an app for chatting with friends for high school children"
+        ]
+      },
+      "acceptanceCriteria": [
+        "User can view and manage incoming/outgoing friend requests (accept/decline/cancel) from the UI.",
+        "User can start a chat with an existing friend and see the message thread.",
+        "User can send a message and see it appear in the thread after sending.",
+        "Empty states are handled (no friends, no requests, no messages)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Provide near-real-time updates without WebSockets by adding periodic refresh for friend requests and active conversation messages, with sensible loading and error states.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an app for chatting with friends for high school children"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Active conversation messages refresh automatically on an interval (polling) while the conversation is open.",
+        "Friend request lists refresh automatically on an interval.",
+        "Loading indicators and error messages are shown when requests fail, with a retry option."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add basic safety and privacy UX appropriate for high school students: clear reporting guidance copy (non-functional) and simple controls to block a user (prevents receiving/sending messages to that user).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an app for chatting with friends for high school children"
+        ]
+      },
+      "acceptanceCriteria": [
+        "UI includes a clearly visible, English-language safety note explaining how to stay safe (static text only).",
+        "Users can block another user from the UI.",
+        "When a user is blocked, the backend prevents new messages between the blocker and blocked user and the UI reflects the blocked state."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create and apply a coherent, youth-friendly visual theme (not blue/purple) across all pages: typography, spacing, component styling, and layout patterns.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an app for chatting with friends for high school children"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app uses a consistent theme (colors, typography, and component styling) across all screens.",
+        "The theme avoids a primary blue/purple look and remains readable and accessible.",
+        "Key UI surfaces (friends, requests, messages) are visually distinct and easy to navigate."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add generated static image assets and incorporate them into the UI (e.g., in header/login screen/empty states) by placing files under frontend/public/assets/generated.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create an app for chatting with friends for high school children"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All required generated images exist at frontend/public/assets/generated with the exact filenames specified.",
+        "The UI renders the images as static assets (no backend image serving).",
+        "Images display correctly on common viewport sizes without layout breakage."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not implement WebSockets or other true real-time messaging; use polling-based updates instead.",
+    "Do not modify files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose them from outside those directories."
+  ],
+  "nonGoals": [
+    "Group chats (more than 2 participants).",
+    "Push notifications.",
+    "Third-party authentication providers other than Internet Identity.",
+    "End-to-end encryption guarantees.",
+    "Location sharing, social media integrations, or external database usage."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Friendly doodle-style chat bubble mascot with a warm smile, flat pastel palette (chat-mascot.dim_512x512.png)",
+      "Subtle seamless notebook-doodle background pattern in light mint/peach tones (doodle-pattern.dim_1024x1024.png)"
+    ],
+    "edits": []
+  }
+}
